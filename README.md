@@ -4,7 +4,7 @@ Portfólio pessoal desenvolvido para apresentar projetos, experiência e diferen
 
 ## Demo
 
-- Site: [arthurpetroli.dev](https://arthurpetroli.dev)
+- Site: [arthurpetroli.dev](https://portifolio-ruddy-phi-20.vercel.app/)
 
 ## Stack
 
