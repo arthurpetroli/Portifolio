@@ -1,7 +1,22 @@
 {
-  "name": "portfolio-temp",
+  "name": "arthur-petroli-portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Portfólio pessoal com React, TypeScript, Three.js e animações avançadas",
+  "author": "Arthur Petroli",
+  "homepage": "https://arthurpetroli.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arthurpetroli/Portifolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "react",
+    "typescript",
+    "threejs",
+    "framer-motion",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
