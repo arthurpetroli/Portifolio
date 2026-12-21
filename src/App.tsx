@@ -6,6 +6,7 @@ import {
   HeroSection,
   AboutSection,
   SkillsSection,
+  AiFocusSection,
   ProjectsSection,
   ExperienceSection,
   MissionControlSection,
@@ -60,6 +61,7 @@ export default function App() {
           <HeroSection />
           <AboutSection />
           <SkillsSection />
+          <AiFocusSection />
           <ProjectsSection />
           <MissionControlSection />
           <ExperienceSection />

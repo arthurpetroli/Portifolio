@@ -22,7 +22,9 @@ export function ContactSection() {
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     // In production, you would send to an API
-    window.location.href = `mailto:${personalData.email}?subject=Contato do Portfolio - ${formData.name}&body=${formData.message}`;
+    const subject = encodeURIComponent(`Contato do Portfolio - ${formData.name}`);
+    const body = encodeURIComponent(`${formData.message}\n\n${formData.name} (${formData.email})`);
+    window.location.href = `mailto:${personalData.email}?subject=${subject}&body=${body}`;
     
     setFormStatus('sent');
     setTimeout(() => setFormStatus('idle'), 3000);
@@ -128,8 +130,8 @@ export function ContactSection() {
             {/* Quick Message */}
             <div className="p-6 bg-gradient-to-br from-orange-500/10 to-amber-500/10 rounded-xl border border-orange-500/20">
               <p className="text-slate-300 leading-relaxed">
-                "Estou sempre interessado em desafios técnicos interessantes. Se você tem um projeto 
-                que precisa de um desenvolvedor criativo e comprometido, vamos conversar!"
+                "Estou em busca de oportunidades em desenvolvimento de software com IA generativa e agentes.
+                Se você tem um projeto ou uma vaga em que back-end sólido e IA se encontram, vamos conversar!"
               </p>
               <p className="text-orange-500 font-mono text-sm mt-4">— Arthur Petroli</p>
             </div>

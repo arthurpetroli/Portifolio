@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, Sparkles } from 'lucide-react';
-import { personalData } from '../../data/content';
+import { personalData, aiFocusData } from '../../data/content';
 import { useReducedMotion } from '../../hooks/useAnimations';
 
 const HeroScene = lazy(() => import('../3d/HeroScene').then(m => ({ default: m.HeroScene })));
@@ -37,7 +37,7 @@ export function HeroSection() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
           </span>
-          <span className="text-sm font-mono text-slate-300">Disponível para projetos</span>
+          <span className="text-sm font-mono text-slate-300">Aberto a oportunidades</span>
         </motion.div>
 
         {/* Main Headline */}
@@ -57,7 +57,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 4 }}
-          className="text-xl md:text-2xl lg:text-3xl text-slate-400 mb-4 font-light"
+          className="text-xl md:text-2xl lg:text-3xl text-slate-400 mb-4 font-light text-balance"
         >
           {personalData.role}
         </motion.p>
@@ -67,10 +67,28 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 4.2 }}
-          className="text-lg text-slate-500 mb-12 max-w-2xl mx-auto"
+          className="text-lg text-slate-500 mb-6 max-w-2xl mx-auto text-balance"
         >
           {personalData.tagline}
         </motion.p>
+
+        {/* Currently studying */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 4.3 }}
+          className="flex flex-wrap items-center justify-center gap-2 mb-12"
+        >
+          <span className="text-xs font-mono text-slate-500">Estudando agora:</span>
+          {aiFocusData.studying.map((item) => (
+            <span
+              key={item.title}
+              className="px-3 py-1 text-xs font-mono text-orange-400 bg-orange-500/10 border border-orange-500/20 rounded-full"
+            >
+              {item.title}
+            </span>
+          ))}
+        </motion.div>
 
         {/* CTA Buttons */}
         <motion.div

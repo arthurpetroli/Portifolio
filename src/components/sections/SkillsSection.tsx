@@ -1,34 +1,48 @@
 import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { Cpu, Layers, Database, Cloud, Brain, Wrench } from 'lucide-react';
-import { skillsData } from '../../data/content';
+import { Cpu, Layers, Database, Cloud, Brain, Wrench, Workflow, Award } from 'lucide-react';
+import {
+  skillsData,
+  certificationsData,
+  certificationsTotal,
+  type SkillCategoryId,
+} from '../../data/content';
 
-const categories = [
-  { id: 'frontend', label: 'Frontend', icon: Layers, color: '#f97316' },
+const categories: {
+  id: SkillCategoryId;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+}[] = [
   { id: 'backend', label: 'Backend', icon: Cpu, color: '#3b82f6' },
+  { id: 'frontend', label: 'Frontend', icon: Layers, color: '#f97316' },
+  { id: 'ai', label: 'IA & Agentes', icon: Brain, color: '#ec4899' },
   { id: 'database', label: 'Database', icon: Database, color: '#10b981' },
   { id: 'devops', label: 'DevOps', icon: Cloud, color: '#8b5cf6' },
-  { id: 'ai', label: 'AI/ML', icon: Brain, color: '#ec4899' },
+  { id: 'data', label: 'Dados & Automação', icon: Workflow, color: '#06b6d4' },
   { id: 'other', label: 'Outros', icon: Wrench, color: '#f59e0b' },
 ];
+
+const CERTS_PREVIEW = 4;
 
 export function SkillsSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const [activeCategory, setActiveCategory] = useState('frontend');
+  const [activeCategory, setActiveCategory] = useState<SkillCategoryId>('backend');
+  const [showAllCerts, setShowAllCerts] = useState(false);
 
-  const activeSkills = skillsData[activeCategory as keyof typeof skillsData] || [];
+  const activeSkills = skillsData[activeCategory];
   const activeCategoryData = categories.find(c => c.id === activeCategory);
 
   return (
-    <section 
-      id="skills" 
+    <section
+      id="skills"
       ref={ref}
       className="relative py-32 px-6 bg-[#0d0d0e]"
     >
       {/* Background Grid */}
       <div className="absolute inset-0 opacity-5">
-        <div 
+        <div
           className="w-full h-full"
           style={{
             backgroundImage: `
@@ -56,7 +70,7 @@ export function SkillsSection() {
             Minhas <span className="text-orange-500">Habilidades</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Tecnologias que domino para construir soluções completas e escaláveis
+            Tecnologias que uso para construir soluções completas, escaláveis e com IA
           </p>
         </motion.div>
 
@@ -76,8 +90,8 @@ export function SkillsSection() {
                 onClick={() => setActiveCategory(category.id)}
                 className={`
                   flex items-center gap-2 px-5 py-3 rounded-xl font-mono text-sm transition-all
-                  ${isActive 
-                    ? 'bg-orange-500 text-black' 
+                  ${isActive
+                    ? 'bg-orange-500 text-black'
                     : 'bg-[#1a1a1b] text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-orange-500/30'
                   }
                 `}
@@ -116,37 +130,51 @@ export function SkillsSection() {
                   className="group relative p-6 bg-[#1a1a1b] rounded-xl border border-slate-800 hover:border-orange-500/30 transition-all"
                 >
                   {/* Skill Name */}
-                  <div className="flex items-center justify-between mb-4">
+                  <div className={`flex items-center justify-between gap-3 ${skill.level !== undefined ? 'mb-4' : 'mb-2'}`}>
                     <h3 className="text-lg font-semibold text-slate-200 group-hover:text-orange-500 transition-colors">
                       {skill.name}
                     </h3>
-                    <span 
-                      className="text-sm font-mono px-2 py-0.5 rounded-md"
-                      style={{ 
-                        backgroundColor: `${activeCategoryData?.color}20`,
-                        color: activeCategoryData?.color
-                      }}
-                    >
-                      {skill.level}%
-                    </span>
+                    {skill.level !== undefined && (
+                      <span
+                        className="text-sm font-mono px-2 py-0.5 rounded-md shrink-0"
+                        style={{
+                          backgroundColor: `${activeCategoryData?.color}20`,
+                          color: activeCategoryData?.color
+                        }}
+                      >
+                        {skill.level}%
+                      </span>
+                    )}
                   </div>
 
-                  {/* Progress Bar */}
-                  <div className="relative h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${skill.level}%` }}
-                      transition={{ duration: 0.8, delay: index * 0.1, ease: 'easeOut' }}
-                      className="absolute inset-y-0 left-0 rounded-full"
-                      style={{ 
-                        background: `linear-gradient(90deg, ${activeCategoryData?.color}, ${activeCategoryData?.color}80)` 
-                      }}
-                    />
-                  </div>
+                  {skill.level !== undefined ? (
+                    /* Progress Bar */
+                    <div className="relative h-2 bg-slate-800 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${skill.level}%` }}
+                        transition={{ duration: 0.8, delay: index * 0.1, ease: 'easeOut' }}
+                        className="absolute inset-y-0 left-0 rounded-full"
+                        style={{
+                          background: `linear-gradient(90deg, ${activeCategoryData?.color}, ${activeCategoryData?.color}80)`
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    /* Qualitative note (no percentage) */
+                    skill.note && (
+                      <p
+                        className="text-sm font-mono"
+                        style={{ color: activeCategoryData?.color }}
+                      >
+                        {skill.note}
+                      </p>
+                    )
+                  )}
 
                   {/* Glow Effect */}
-                  <div 
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl pointer-events-none"
                     style={{
                       background: `radial-gradient(circle at 50% 50%, ${activeCategoryData?.color}10, transparent 70%)`
                     }}
@@ -157,23 +185,55 @@ export function SkillsSection() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Additional Certifications */}
+        {/* Certifications & Courses */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-16 text-center"
+          className="mt-16"
         >
-          <p className="text-slate-500 text-sm font-mono mb-4">Certificações & Cursos</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {['Cisco CCNA', 'Cybersecurity', 'Docker', 'Scrum Master'].map((cert) => (
-              <span 
-                key={cert}
-                className="px-4 py-2 bg-[#1a1a1b] border border-slate-800 rounded-lg text-slate-400 text-sm font-mono hover:border-orange-500/30 transition-colors"
-              >
-                {cert}
-              </span>
-            ))}
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <Award className="w-4 h-4 text-orange-500" />
+            <p className="text-slate-500 text-sm font-mono">
+              Certificações & Cursos ({certificationsTotal})
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {certificationsData.map((group) => {
+              const visibleItems = showAllCerts ? group.items : group.items.slice(0, CERTS_PREVIEW);
+              return (
+                <div
+                  key={group.id}
+                  className="p-5 bg-[#1a1a1b] border border-slate-800 rounded-xl hover:border-orange-500/30 transition-colors"
+                >
+                  <h3 className="text-sm font-mono text-orange-500 mb-4">
+                    {group.label} <span className="text-slate-600">({group.items.length})</span>
+                  </h3>
+                  <ul className="space-y-3">
+                    {visibleItems.map((cert) => (
+                      <li key={`${cert.name}-${cert.date}`} className="text-sm leading-snug">
+                        <span className="text-slate-300">{cert.name}</span>
+                        <span className="block text-xs font-mono text-slate-500 mt-0.5">
+                          {cert.issuer} · {cert.date}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllCerts((value) => !value)}
+              aria-expanded={showAllCerts}
+              className="px-5 py-2 bg-[#1a1a1b] border border-slate-800 rounded-lg text-sm font-mono text-slate-400 hover:text-orange-500 hover:border-orange-500/30 transition-colors"
+            >
+              {showAllCerts ? 'Mostrar menos' : `Ver todas (${certificationsTotal})`}
+            </button>
           </div>
         </motion.div>
       </div>

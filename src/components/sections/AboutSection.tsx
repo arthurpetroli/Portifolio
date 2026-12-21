@@ -1,17 +1,26 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { User, MapPin, Briefcase, GraduationCap, Code2 } from 'lucide-react';
-import { personalData } from '../../data/content';
+import { User, MapPin, Briefcase, GraduationCap, Bot, Award, Languages } from 'lucide-react';
+import {
+  personalData,
+  aboutStats,
+  educationData,
+  experienceData,
+  languagesData,
+} from '../../data/content';
+
+const statIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  bot: Bot,
+  briefcase: Briefcase,
+  award: Award,
+};
 
 export function AboutSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
-  const stats = [
-    { label: 'Anos de código', value: '3+', icon: Code2 },
-    { label: 'Projetos', value: '10+', icon: Briefcase },
-    { label: 'Tecnologias', value: '15+', icon: GraduationCap },
-  ];
+  const stats = aboutStats.map((stat) => ({ ...stat, Icon: statIcons[stat.icon] ?? Briefcase }));
+  const currentRole = experienceData[0];
 
   return (
     <section 
@@ -88,7 +97,7 @@ export function AboutSection() {
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute -bottom-8 -left-4 px-3 py-1.5 bg-blue-500/20 border border-blue-500/30 rounded-lg backdrop-blur-sm"
               >
-                <span className="text-xs font-mono text-blue-400">Backend Expert</span>
+                <span className="text-xs font-mono text-blue-400">Back-end & IA</span>
               </motion.div>
             </div>
           </motion.div>
@@ -125,11 +134,11 @@ export function AboutSection() {
               {stats.map((stat) => (
                 <div 
                   key={stat.label}
-                  className="text-center p-4 bg-[#1a1a1b]/50 rounded-xl border border-slate-800 hover:border-orange-500/30 transition-colors"
+                  className="text-center px-2 py-4 sm:p-4 bg-[#1a1a1b]/50 rounded-xl border border-slate-800 hover:border-orange-500/30 transition-colors"
                 >
-                  <stat.icon className="w-5 h-5 text-orange-500 mx-auto mb-2" />
+                  <stat.Icon className="w-5 h-5 text-orange-500 mx-auto mb-2" />
                   <div className="text-2xl md:text-3xl font-bold text-slate-100">{stat.value}</div>
-                  <div className="text-xs text-slate-500 font-mono">{stat.label}</div>
+                  <div className="text-[11px] sm:text-xs leading-tight text-slate-500 font-mono">{stat.label}</div>
                 </div>
               ))}
             </motion.div>
@@ -144,15 +153,24 @@ export function AboutSection() {
               <div className="flex items-center gap-3 px-4 py-3 bg-[#1a1a1b] rounded-xl border border-slate-800">
                 <GraduationCap className="w-5 h-5 text-orange-500" />
                 <div>
-                  <div className="text-sm text-slate-300 font-medium">Engenharia de Computação</div>
-                  <div className="text-xs text-slate-500">UTFPR</div>
+                  <div className="text-sm text-slate-300 font-medium">{educationData.course}</div>
+                  <div className="text-xs text-slate-500">{educationData.institution} · {educationData.detail}</div>
                 </div>
               </div>
               <div className="flex items-center gap-3 px-4 py-3 bg-[#1a1a1b] rounded-xl border border-slate-800">
                 <Briefcase className="w-5 h-5 text-green-500" />
                 <div>
-                  <div className="text-sm text-slate-300 font-medium">Desenvolvedor Backend</div>
-                  <div className="text-xs text-slate-500">NEES (Atual)</div>
+                  <div className="text-sm text-slate-300 font-medium">{currentRole.role}</div>
+                  <div className="text-xs text-slate-500">{currentRole.company} · {currentRole.period}</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 px-4 py-3 bg-[#1a1a1b] rounded-xl border border-slate-800">
+                <Languages className="w-5 h-5 text-blue-400" />
+                <div>
+                  <div className="text-sm text-slate-300 font-medium">Idiomas</div>
+                  <div className="text-xs text-slate-500">
+                    {languagesData.map((language) => `${language.name} (${language.level})`).join(' · ')}
+                  </div>
                 </div>
               </div>
             </motion.div>

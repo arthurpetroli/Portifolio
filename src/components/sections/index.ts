@@ -1,6 +1,7 @@
 export { HeroSection } from './HeroSection';
 export { AboutSection } from './AboutSection';
 export { SkillsSection } from './SkillsSection';
+export { AiFocusSection } from './AiFocusSection';
 export { ProjectsSection } from './ProjectsSection';
 export { ExperienceSection } from './ExperienceSection';
 export { DifferentialsSection } from './DifferentialsSection';

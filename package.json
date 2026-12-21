@@ -2,15 +2,17 @@
   "name": "arthur-petroli-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Portfólio pessoal com React, TypeScript, Three.js e animações avançadas",
+  "description": "Portfólio pessoal de desenvolvedor Full Stack com foco em IA generativa, feito com React, TypeScript, Three.js e animações avançadas",
   "author": "Arthur Petroli",
-  "homepage": "https://arthurpetroli.dev",
+  "homepage": "https://portifolio-ruddy-phi-20.vercel.app/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/arthurpetroli/Portifolio.git"
   },
   "keywords": [
     "portfolio",
+    "generative-ai",
+    "ai-agents",
     "react",
     "typescript",
     "threejs",

@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion';
 import { Activity, HardDrive, Wifi, Clock, BarChart3, TrendingUp, GitBranch, ExternalLink } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { fetchGitHubStats, type FormattedActivity, type GitHubStats } from '../../utils/github';
+import { projectsData } from '../../data/content';
 
 interface MetricCardProps {
   label: string;
@@ -156,8 +157,8 @@ export function MissionControlSection() {
       loading 
     },
     { 
-      label: 'Projetos ativos', 
-      value: '4', 
+      label: 'Projetos no portfólio',
+      value: projectsData.length.toString(),
       icon: <HardDrive className="w-5 h-5 text-green-500" />, 
       color: '#10b981' 
     },
@@ -341,6 +342,10 @@ export function MissionControlSection() {
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-slate-400">Modo atual</span>
                   <span className="text-sm text-green-400">Codando 💻</span>
+                </div>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="text-sm text-slate-400 shrink-0">Estudando</span>
+                  <span className="text-sm text-purple-400 text-right">IA, Claude, ChatGPT & agentes 🤖</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-slate-400">Humor</span>

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { Rocket, ExternalLink, Star, Users, Zap, ArrowRight } from 'lucide-react';
+import { Rocket, ExternalLink, Star, ArrowRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { projectsData } from '../../data/content';
 
@@ -156,22 +156,16 @@ export function ProjectsSection() {
 
                     {/* Metrics */}
                     {featuredProject.metrics && (
-                      <div className="grid grid-cols-3 gap-4">
-                        <div className="text-center p-4 bg-[#1a1a1b] rounded-xl border border-slate-800">
-                          <Zap className="w-5 h-5 text-orange-500 mx-auto mb-2" />
-                          <div className="text-xl font-bold text-slate-100">{featuredProject.metrics.requests}</div>
-                          <div className="text-xs text-slate-500">Requests</div>
-                        </div>
-                        <div className="text-center p-4 bg-[#1a1a1b] rounded-xl border border-slate-800">
-                          <div className="w-5 h-5 rounded-full bg-green-500 mx-auto mb-2 flex items-center justify-center text-xs">✓</div>
-                          <div className="text-xl font-bold text-slate-100">{featuredProject.metrics.uptime}</div>
-                          <div className="text-xs text-slate-500">Uptime</div>
-                        </div>
-                        <div className="text-center p-4 bg-[#1a1a1b] rounded-xl border border-slate-800">
-                          <Users className="w-5 h-5 text-blue-500 mx-auto mb-2" />
-                          <div className="text-xl font-bold text-slate-100">{featuredProject.metrics.users}</div>
-                          <div className="text-xs text-slate-500">Usuários</div>
-                        </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {featuredProject.metrics.map((metric) => (
+                          <div
+                            key={metric.label}
+                            className="flex items-center justify-between gap-4 sm:block sm:text-center p-4 bg-[#1a1a1b] rounded-xl border border-slate-800"
+                          >
+                            <div className="text-xl font-bold text-slate-100">{metric.value}</div>
+                            <div className="text-xs text-slate-500 text-right sm:text-center sm:mt-1">{metric.label}</div>
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>
@@ -257,6 +251,12 @@ export function ProjectsSection() {
                           <span className="text-xs font-mono text-orange-400 shrink-0">IMPACTO:</span>
                           <span className="text-xs text-slate-400">{project.impact}</span>
                         </div>
+                        {project.role && (
+                          <div className="flex items-start gap-2">
+                            <span className="text-xs font-mono text-blue-400 shrink-0">ATUAÇÃO:</span>
+                            <span className="text-xs text-slate-400">{project.role}</span>
+                          </div>
+                        )}
                       </div>
                     </motion.div>
                   )}

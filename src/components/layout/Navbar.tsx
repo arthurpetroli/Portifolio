@@ -8,6 +8,7 @@ import { useScrollProgress } from '../../hooks/useAnimations';
 const navItems = [
   { id: 'about', label: '/sobre' },
   { id: 'skills', label: '/skills' },
+  { id: 'ia', label: '/ia' },
   { id: 'projects', label: '/projetos' },
   { id: 'experience', label: '/exp' },
   { id: 'contact', label: '/contato' },

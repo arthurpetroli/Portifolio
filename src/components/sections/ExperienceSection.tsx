@@ -47,7 +47,7 @@ export function ExperienceSection() {
           <div className="space-y-12">
             {experienceData.map((exp, index) => (
               <motion.div
-                key={exp.company}
+                key={`${exp.company}-${exp.role}`}
                 initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 + index * 0.2 }}
@@ -86,6 +86,9 @@ export function ExperienceSection() {
 
                     {/* Company & Role */}
                     <h3 className="text-xl font-bold text-slate-100 mb-1">{exp.company}</h3>
+                    {exp.org && (
+                      <p className="text-xs text-slate-500 font-mono mb-1">{exp.org}</p>
+                    )}
                     <p className="text-orange-500 font-mono text-sm mb-4">{exp.role}</p>
 
                     {/* Description */}
@@ -97,6 +100,20 @@ export function ExperienceSection() {
                         </li>
                       ))}
                     </ul>
+
+                    {/* Stack */}
+                    {exp.stack.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-800">
+                        {exp.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-1 bg-[#0d0d0e] rounded text-xs font-mono text-slate-400"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </motion.div>
